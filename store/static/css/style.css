@@ -1,0 +1,350 @@
+/* ===========================
+   Reset / Global
+=========================== */
+html, body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    position: relative;
+    z-index: 1;
+}
+
+/* ===========================
+   Navbar Styles - General
+=========================== */
+.navbar {
+    background: #fff;
+    border-bottom: 1px solid #eee;
+    padding: 10px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+}
+
+.navbar .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    width: 100%;
+    position: relative;
+    overflow: visible !important;
+}
+
+/* Logo */
+.navbar .logo img {
+    height: 50px;
+}
+
+/* ===========================
+   Mobile Nav Menu
+=========================== */
+.nav-links-mobile {
+    display: flex;
+    flex-direction: column;
+    background: #be2222;
+    border-top: 1px solid #eee;
+    padding: 10px 0;
+    gap: 10px;
+    text-align: left;
+
+    position: fixed;
+    top: 130px;
+    left: 0;
+    width: 100vw;
+    z-index: 999;
+
+    transform: translateX(-100%) scaleY(0);
+    transform-origin: top left;
+    opacity: 0;
+    transition: transform 0.5s ease, opacity 0.5s ease;
+}
+
+.nav-links-mobile li a {
+    text-decoration: none;
+    color: #fff;
+    font-weight: 500;
+    padding-left: 20px;
+    border-bottom: 1px solid grey;
+    transition: color 0.3s;
+}
+
+/* Desktop Nav */
+.navbar .nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.navbar .nav-links li a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.navbar .nav-links li a:hover {
+    color: #ff6600;
+}
+
+/* ===========================
+   Nav Icons
+=========================== */
+.navbar .nav-icons {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    position: static;
+    z-index: 1001;
+    overflow: visible !important;
+}
+
+/* Cart Icon */
+.navbar .nav-icons img {
+    width: 24px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+/* ===========================
+   Search Dropdown - COMPLETELY FIXED
+=========================== */
+.search-dropdown {
+    position: relative;
+    z-index: 10002; /* Very high z-index */
+    overflow: visible !important;
+}
+
+.search-dropdown .search-btn {
+    border: none;
+    background: none;
+    cursor: pointer;
+    padding: 5px;
+    z-index: 10003;
+    position: relative;
+}
+
+.search-dropdown .search-btn img {
+    width: 24px;
+    height: 24px;
+}
+
+.search-form {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: #fff;
+    border: 1px solid #ccc;
+    padding: 10px;
+    border-radius: 4px;
+    flex-direction: row;
+    gap: 5px;
+    width: 250px;
+    z-index: 10004; /* Extremely high z-index */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+    transform: translateZ(0); /* Force hardware acceleration */
+}
+
+.search-form input {
+    padding: 5px 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    outline: none;
+    flex: 1;
+}
+
+.search-form button {
+    border: none;
+    background: #f0f0f0;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* Show search dropdown - ULTRA HIGH PRIORITY */
+.search-form.active {
+    display: flex !important;
+    animation: fadeIn 0.3s ease;
+    z-index: 10005 !important; /* Highest priority */
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px) translateZ(0); }
+    to { opacity: 1; transform: translateY(0) translateZ(0); }
+}
+
+/* ===========================
+   Hamburger
+=========================== */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    cursor: pointer;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background: #333;
+}
+
+#hamburger-close {
+    display: none;
+    width: 25px;
+    height: 25px;
+    cursor: pointer;
+}
+
+/* ===========================
+   Desktop Specific Styles
+=========================== */
+@media (min-width: 769px) {
+    .navbar .container {
+        flex-direction: row;
+        padding: 0 20px;
+        max-width: 1200px;
+        margin: 0 auto;
+        overflow: visible !important;
+    }
+    
+    .nav-icons {
+        position: relative;
+        z-index: 1001;
+        overflow: visible !important;
+        flex-wrap: nowrap;
+        gap: 15px;
+    }
+    
+    .search-dropdown {
+        position: relative;
+        z-index: 10002;
+        overflow: visible !important;
+    }
+    
+    .search-form {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        z-index: 10004;
+        width: 300px;
+    }
+    
+    .search-form.active {
+        z-index: 10005 !important;
+    }
+    
+    .nav-links {
+        position: relative;
+        z-index: 1;
+    }
+}
+
+/* ===========================
+   Mobile Styles - COMPLETELY FIXED
+=========================== */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 0;
+        z-index: 10000; /* High navbar z-index for mobile */
+    }
+
+    .navbar .container {
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+        padding: 0;
+        width: 100vw;
+        overflow: visible !important;
+        z-index: 10001;
+    }
+
+    /* Logo center */
+    .logo {
+        order: 1;
+        text-align: center;
+        width: 100%;
+        padding: 10px 0;
+        z-index: 1;
+    }
+
+    /* Hamburger toggle */
+    .hamburger {
+        display: flex;
+        z-index: 1;
+    }
+    .hamburger.active {
+        display: none;
+    }
+
+    #hamburger-close.active {
+        display: block;
+        z-index: 1;
+    }
+
+    /* Nav Icons Full Width */
+    .nav-icons {
+        justify-content: space-around;
+        gap: 10px;
+        width: 100vw;
+        background-color: aqua;
+        order: 2;
+        padding: 10px 0;
+        position: relative;
+        z-index: 10002; /* Higher z-index for mobile */
+        box-sizing: border-box;
+        overflow: visible !important;
+    }
+
+    /* Hide desktop nav */
+    .nav-links {
+        display: none;
+    }
+
+    /* Show mobile menu - ensure it's below search */
+    .nav-links-mobile.active {
+        transform: translateX(0) scaleY(1);
+        opacity: 1;
+        z-index: 999; /* Lower than search dropdown */
+    }
+
+    /* Search dropdown mobile - SUPER HIGH PRIORITY */
+    .search-form {
+        position: fixed !important;
+        top: 80px !important; /* Adjusted to be below navbar */
+        left: 50% !important;
+        transform: translateX(-50%) translateZ(0) !important;
+        right: auto !important;
+        width: 90vw !important;
+        max-width: 400px !important;
+        z-index: 10006 !important; /* Highest possible for mobile */
+        margin: 0 auto !important;
+        background: #fff !important;
+        border: 2px solid #333 !important; /* More visible border */
+    }
+
+    .search-form.active {
+        display: flex !important;
+        z-index: 10007 !important; /* Ultra high for mobile */
+    }
+    
+    /* Ensure mobile nav icons don't overflow */
+    .nav-icons img {
+        max-width: 24px;
+        height: auto;
+    }
+}
+
+/* ===========================
+   NUCLEAR OPTION - Add this if still not working
+=========================== */
+body .search-form.active {
+    z-index: 2147483647 !important; /* Maximum z-index value */
+    position: fixed !important;
+    display: flex !important;
+    transform: translateZ(0) !important;
+    will-change: transform; /* Force GPU layer */
+}
+

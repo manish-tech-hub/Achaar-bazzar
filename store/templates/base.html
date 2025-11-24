@@ -1,0 +1,29 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}My Shop{% endblock %}</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/hero.css' %}">
+</head>
+<body>
+    <!-- Navbar/Header (common) -->
+    {% include 'nav.html' %}
+    {% include 'hero.html' %}
+
+    <!-- Page-specific content -->
+    {% comment %} {% block content %}
+    {% endblock %} {% endcomment %}
+
+    <!-- Footer (common) -->
+    {% comment %} {% include 'store/footer.html' %} {% endcomment %}
+
+    <!-- JS Scripts -->
+    <script src="{% static 'js/main.js' %}"></script>
+    <script src="{% static 'js/slider.js' %}"></script>
+</body>
+</html>

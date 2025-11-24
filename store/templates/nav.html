@@ -1,0 +1,51 @@
+{% load static %}
+<nav class="navbar">
+    <div class="container">
+        <!-- Logo -->
+        <div class="logo">
+            <a href="{% url 'home' %}"><img src="{% static 'images/logo.png' %}" alt="logo"></a>
+        </div>
+
+        <!-- Navigation Links -->
+        <ul class="nav-links">
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="#">Shop</a></li>
+            <li><a href="#">Categories</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+      
+        <div class="nav-icons">
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <img src="{% static 'images/x-icon.png' %}" alt="Close" id="hamburger-close">
+            
+            <div class="search-dropdown">
+                <button type="button" class="search-btn">
+                    <img src="{% static 'images/search-icon.png' %}" alt="Search">
+                </button>
+                <form action="#" class="search-form">
+                    <input type="text" placeholder="Search products...">
+                    <button type="submit"><img src="{% static 'images/search-icon.png' %}" alt="Search"></button>
+                </form>
+            </div>
+            
+            <a href="#"><img src="{% static 'images/cart.png' %}" alt="Cart"></a>
+            <a href="#"><img src="{% static 'images/user-icon.png' %}" alt="User"></a> 
+
+        </div>
+        <!-- nvalinks (mobile) -->
+        
+        <ul class="nav-links-mobile">
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="#">Shop</a></li>
+            <li><a href="#">Categories</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
